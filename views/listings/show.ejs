@@ -13,12 +13,12 @@
                         <li><%= listing.location %></li>
                         <li><%= listing.country %> </li>
                     </ul>
-                    <p>created by : <%= listing.owner.username %></p>
+                    <p>created by : <%= listing.owner ? listing.owner.username : "Unknown" %></p>
                 </p>
                 </div>
             </div>
     </div>
-    <% if(currUser && listing.owner._id.equals(currUser._id)) { %>
+    <% if(currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
         <div class="btns offset-3">
         <form method="get" action="/listings/<%= listing.id %>/edit" class="col-1" >
             <button class="add-btn">Edit</button>
@@ -27,8 +27,8 @@
         <form method="post" action="/listings/<%= listing.id %>?_method=DELETE">
             <button class="add-btn">Delete</button>
         </form>
+        </div>
     <% } %>
-    </div>
     <hr>
     <br>
 
@@ -38,12 +38,12 @@
             <% for(review of listing.reviews) { %>
             <div class="card col-6 ms-3 mb-3" >  
                 <div class="card-body">
-                    <h6 class="card-title">@<%= review.author.username %></h6>
+                    <h6 class="card-title">@<%= review.author ? review.author.username : "Anonymous" %></h6>
                     <p class="card-text"><%= review.comment %></p>
                     <p class="card-text"><%= review.rating %> stars</p>
                     <p class="starability-result" data-rating="<%= review.rating %>"></p>
                 </div>
-                <% if(currUser && review.author._id.equals(currUser._id)) { %>
+                <% if(currUser && review.author && review.author._id.equals(currUser._id)) { %>
                 <form method="post" action="/listings/<%= listing.id %>/reviews/<%= review.id %>?_method=DELETE"> 
                     <button class="">Delete</button>
                 </form>
@@ -60,8 +60,8 @@
                     <label for="rating" class="form-label"> Rating</label>
                     <fieldset class="starability-slot">
                         
-                        <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="0" checked aria-label="No rating." />
-                        <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+                        <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" aria-label="No rating." />
+                        <input type="radio" id="first-rate1" name="review[rating]" value="1" checked />
                         <label for="first-rate1" title="Terrible">1 star</label>
                         <input type="radio" id="first-rate2" name="review[rating]" value="2" />
                         <label for="first-rate2" title="Not good">2 stars</label>

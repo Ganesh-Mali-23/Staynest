@@ -16,7 +16,7 @@ module.exports.showListing = WrapAsync(async (req,res) => {
     const listing = await Listing.findById(id).populate({path : "reviews", populate : {path : "author",}}).populate("owner");
     if(!listing){
         req.flash("error" , "listing does not exist");
-        res.redirect("/litings");
+        return res.redirect("/listings");
     }
     res.render("listings/show.ejs" , {listing});
 
@@ -25,6 +25,10 @@ module.exports.showListing = WrapAsync(async (req,res) => {
 module.exports.editForm = WrapAsync(async (req,res) => {
     let {id} = req.params;
     const listing = await Listing.findById(id);
+    if(!listing){
+        req.flash("error" , "listing does not exist");
+        return res.redirect("/listings");
+    }
     res.render("listings/edit.ejs" , {listing});
 
 });

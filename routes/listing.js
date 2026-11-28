@@ -10,7 +10,7 @@ router.get("/new" ,isLoggedIn, listingController.newListingForm);
 router.get("/:id" , listingController.showListing);
 
 // edit
-router.get("/:id/edit" ,isLoggedIn ,validateListing ,listingController.editForm);
+router.get("/:id/edit" ,isLoggedIn ,isOwner ,listingController.editForm);
 
 // edit/Update
 router.put("/:id" ,isLoggedIn ,isOwner ,validateListing, listingController.edit );

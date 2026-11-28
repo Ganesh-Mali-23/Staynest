@@ -7,17 +7,9 @@ const initData = require("./data.js")
 
 
 const MONGO_URL = process.env.MongoDB_Atlas;
-main()
-.then(() => {
-    console.log("Database connected");
-})
-.catch((err) => {
-    console.log(err);
-});
-
 async function main(){
     await mongoose.connect(MONGO_URL);
-};
+}
 
 const initDB = async () => {
     await Listing.deleteMany({});
@@ -28,7 +20,16 @@ const initDB = async () => {
     console.log("data was initialized");
 };
 
-initDB();
+main()
+    .then(async () => {
+        console.log("Database connected");
+        await initDB();
+        await mongoose.connection.close();
+    })
+    .catch((err) => {
+        console.log(err);
+        process.exit(1);
+    });
 
 
     

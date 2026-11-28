@@ -8,7 +8,7 @@ module.exports.signUpForm = (req,res) => {
     res.render("users/signup.ejs");
 };
 
-module.exports.signUpSubmit = WrapAsync(async(req ,res) => {
+module.exports.signUpSubmit = WrapAsync(async(req ,res ,next) => {
     try{
         let {username , email , password} = req.body;
         const newuser = new User({email , username});
@@ -17,7 +17,7 @@ module.exports.signUpSubmit = WrapAsync(async(req ,res) => {
         if(err){
             return next(err);
         }
-        req.flash("sucess" , "Welcome to Wandernest");
+        req.flash("success" , "Welcome to Wandernest");
         let redirectUrl = res.locals.redirectUrl || "/listings" ;
         res.redirect(redirectUrl);
         });      
@@ -33,7 +33,7 @@ module.exports.loginSubmit = WrapAsync(async(req,res) => {
     res.redirect(redirectUrl);
 });
 
-module.exports.logout =  WrapAsync(async(req,res) => {
+module.exports.logout =  WrapAsync(async(req,res,next) => {
     req.logout((err) => {
         if(err){
             return next(err);
